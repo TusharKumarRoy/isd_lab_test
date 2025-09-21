@@ -1,5 +1,6 @@
 interface ResearchPaper {
     void view();
+    void getAuthorName();
 }
 
 class FullResearchPaper implements ResearchPaper {
@@ -9,6 +10,11 @@ class FullResearchPaper implements ResearchPaper {
     @Override
     public void view(){
         System.out.println("loading the entire pdf");
+    }
+    @Override
+    public void getAuthorName()
+    {
+
     }
 }
 
@@ -22,6 +28,10 @@ class ResearchPaperView implements ResearchPaper {
             fullResearchPaperInstance = new FullResearchPaper();
         }
         fullResearchPaperInstance.view();
+    }
+    @Override
+    public void getAuthorName(){
+        
     }
 }
 
