@@ -1,0 +1,33 @@
+interface ResearchPaper {
+    void view();
+}
+
+class FullResearchPaper implements ResearchPaper {
+    public FullResearchPaper()
+    {
+    }
+    @Override
+    public void view(){
+        System.out.println("loading the entire pdf");
+    }
+}
+
+class ResearchPaperView implements ResearchPaper {
+    FullResearchPaper fullResearchPaperInstance;
+    public ResearchPaperView(){}
+    @Override
+    public void view(){
+        if(fullResearchPaperInstance == null)
+        {
+            fullResearchPaperInstance = new FullResearchPaper();
+        }
+        fullResearchPaperInstance.view();
+    }
+}
+
+public class Main {
+    public static void main (String[] args){
+        FullResearchPaper fullResearchPaper = new FullResearchPaper();
+        fullResearchPaper.view();
+    }
+}
